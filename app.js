@@ -35,4 +35,43 @@ let setupStep=0;const draft={name:state.user,style:state.taskStyle,wall:state.wa
 function renderSetup(){const steps=setupSteps(),s=steps[setupStep];$('#setupProgress').style.width=((setupStep+1)/steps.length*100)+'%';$('#setupContent').innerHTML='<h1>'+s.title+'</h1><p>'+s.desc+'</p>'+(s.input?'<input id="setupName" class="browser-address" style="width:100%;margin-top:18px" maxlength="24" value="'+draft.name+'" placeholder="Your name">':'<div class="setup-options">'+s.opts.map(([v,n,d])=>'<button class="setup-option '+((setupStep===2?draft.style: draft.wall)===v?'selected':'')+'" data-setup-choice="'+v+'"><span>'+n[0]+'</span><span><b>'+n+'</b><small>'+d+'</small></span><input type="radio" tabindex="-1" '+((setupStep===2?draft.style:draft.wall)===v?'checked':'')+'></button>').join('')+'</div>');$('#setupBack').style.visibility=setupStep===0?'hidden':'visible';$('#setupNext').innerHTML=setupStep===steps.length-1?'Finish setup <span>✓</span>':'Continue <span>→</span>';$('#setupContent').querySelectorAll('[data-setup-choice]').forEach(b=>b.onclick=()=>{if(setupStep===2)draft.style=b.dataset.setupChoice;else draft.wall=b.dataset.setupChoice;renderSetup()})}
 function finishSetup(){state.user=(draft.name||'Rohan').trim().slice(0,24)||'Rohan';state.taskStyle=draft.style;state.wall=draft.wall;localStorage.setItem('rohanos.user',state.user);localStorage.setItem('rohanos.setup','done');applyPrefs();$('#profileBtn').textContent=state.user[0].toUpperCase();$('#setup').classList.add('hidden');notify('Welcome to RohanOS, '+state.user)}
 function start(){renderLauncher();applyPrefs();$('#profileBtn').textContent=state.user[0].toUpperCase();$('#boot').classList.add('hidden');$('#system').classList.remove('hidden');if(!state.setup){$('#setup').classList.remove('hidden');renderSetup()}else $('#setup').classList.add('hidden')}
-$('#startBtn').onclick=()=>togglePanel('startPanel');$('#brandMenu').onclick=()=>togglePanel('startPanel');$('#welcomeAction')?.addEventListener('click',()=>togglePanel('startPanel'));$('#quickBtn').onclick=()=>togglePanel('quickPanel');$('#trayQuick').onclick=()=>togglePanel('quickPanel');$('#workspaceBtn').onclick=()=>togglePanel('workspacePanel');$('#profileBtn').onclick=()=>notify('Signed in locally as '+state.user);$('#powerBtn').onclick=()=>notify('You can close this tab to leave RohanOS.');$('#addWorkspace').onclick=()=>notify('Workspace switching is coming in a later update.');$$('[data-close-panel]').forEach(b=>b.onclick=closePanels);document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const id=b.dataset.open;if(id==='start'){togglePanel('startPanel');return}openApp(id)});$$('[data-toggle]').forEach(b=>b.onclick=()=>{b.classList.toggle('active');b.querySelector('small').textContent=b.classList.contains('active')?'On':'Off'});$('#brightness').oninput=e=>$('#wallpaper').style.filter='brightness('+e.target.value/100+')';$('#appSearch').oninput=e=>{$$('.app-launch').forEach(b=>b.style.display=b.textContent.toLowerCase().includes(e.target.value.toLowerCase())?'flex':'none')};$('#setupBack').onclick=()=>{setupStep=Math.max(0,setupStep-1);renderSetup()};$('#setupNext').onclick=()=>{if(setupStep===1)draft.name=$('#setupName').value.trim()||'Rohan';if(setupStep===setupSteps().length-1){finishSetup();return}setupStep++;renderSetup()};$('#clock').innerHTML='<b>--:--</b><small>---</small>';function tick(){const d=new Date();$('#clock').innerHTML='<b>'+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</b><small>'+d.toLocaleDateString([],{day:'numeric',month:'short'})+'</small>'}tick();setInterval(tick,15000);document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanels();if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='e'){e.preventDefault();openApp('files')}if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()===' '){e.preventDefault();togglePanel('startPanel')}});setTimeout(start,900);
+
+function bind(selector,event,handler){const el=$(selector);if(el)el.addEventListener(event,handler)}
+function bindClick(selector,handler){bind(selector,'click',handler)}
+function showBootError(error){
+  console.error('RohanOS startup error:',error);
+  const boot=$('#boot'),system=$('#system');
+  if(system)system.classList.remove('hidden');
+  if(boot){
+    boot.innerHTML='<div class="boot-mark">R</div><h1>RohanOS</h1><p>We hit a startup problem. Refresh this page to try again.</p><button id="bootRetry" style="margin-top:18px;padding:12px 20px;border:0;border-radius:12px;background:#573c2c;color:white;font:600 14px inherit;cursor:pointer">Retry</button>';
+    const retry=$('#bootRetry');if(retry)retry.onclick=()=>location.reload();
+  }
+}
+function initDesktop(){
+  try{
+    bindClick('#startBtn',()=>togglePanel('startPanel'));
+    bindClick('#brandMenu',()=>togglePanel('startPanel'));
+    bindClick('#welcomeAction',()=>togglePanel('startPanel'));
+    bindClick('#quickBtn',()=>togglePanel('quickPanel'));
+    bindClick('#trayQuick',()=>togglePanel('quickPanel'));
+    bindClick('#workspaceBtn',()=>togglePanel('workspacePanel'));
+    bindClick('#profileBtn',()=>notify('Signed in locally as '+state.user));
+    bindClick('#powerBtn',()=>notify('You can close this tab to leave RohanOS.'));
+    bindClick('#addWorkspace',()=>notify('Workspace switching is coming in a later update.'));
+    $$('[data-close-panel]').forEach(b=>b.addEventListener('click',closePanels));
+    document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const id=b.dataset.open;if(id==='start'){togglePanel('startPanel');return}openApp(id)});
+    $$('[data-toggle]').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('active');const small=b.querySelector('small');if(small)small.textContent=b.classList.contains('active')?'On':'Off'}));
+    bind('#brightness','input',e=>{const wall=$('#wallpaper');if(wall)wall.style.filter='brightness('+e.target.value/100+')'});
+    bind('#appSearch','input',e=>{$$('.app-launch').forEach(b=>b.style.display=b.textContent.toLowerCase().includes(e.target.value.toLowerCase())?'flex':'none')});
+    bindClick('#setupBack',()=>{setupStep=Math.max(0,setupStep-1);renderSetup()});
+    bindClick('#setupNext',()=>{if(setupStep===1){const name=$('#setupName');draft.name=(name&&name.value.trim())||'Rohan'}if(setupStep===setupSteps().length-1){finishSetup();return}setupStep++;renderSetup()});
+    const clock=$('#clock');
+    function tick(){if(!clock)return;const d=new Date();clock.innerHTML='<b>'+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</b><small>'+d.toLocaleDateString([],{day:'numeric',month:'short'})+'</small>'}
+    tick();setInterval(tick,15000);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanels();if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='e'){e.preventDefault();openApp('files')}if((e.metaKey||e.ctrlKey)&&e.key===' '){e.preventDefault();togglePanel('startPanel')}});
+    start();
+  }catch(error){showBootError(error)}
+}
+window.addEventListener('error',event=>{if($('#boot')&&!$('#boot').classList.contains('hidden'))showBootError(event.error||event.message)});
+window.addEventListener('unhandledrejection',event=>{console.error('RohanOS rejected promise:',event.reason)});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initDesktop,{once:true});else initDesktop();
