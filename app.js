@@ -69,7 +69,7 @@ function initDesktop(){
     function tick(){if(!clock)return;const d=new Date();clock.innerHTML='<b>'+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</b><small>'+d.toLocaleDateString([],{day:'numeric',month:'short'})+'</small>'}
     tick();setInterval(tick,15000);
     document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanels();if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='e'){e.preventDefault();openApp('files')}if((e.metaKey||e.ctrlKey)&&e.key===' '){e.preventDefault();togglePanel('startPanel')}});
-    start();
+    setTimeout(()=>{try{start()}catch(error){showBootError(error)}},1900);
   }catch(error){showBootError(error)}
 }
 window.addEventListener('error',event=>{if($('#boot')&&!$('#boot').classList.contains('hidden'))showBootError(event.error||event.message)});
