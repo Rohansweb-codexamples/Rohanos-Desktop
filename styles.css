@@ -35,3 +35,25 @@
 @keyframes status-pulse{50%{opacity:.35;box-shadow:0 0 3px #8ce7d0}}
 @media(max-width:600px){.winter-brand{top:42%}.winter-village{width:100vw}.winter-cabin.cabin-one{left:0}.winter-cabin.cabin-three{right:0}.winter-mountains{bottom:22%}.winter-ground{height:25%}}
 @media(prefers-reduced-motion:reduce){.winter-snow,.winter-aurora,.winter-status span{animation:none}}
+
+/* Stage 1: permanent winter-village desktop wallpaper */
+.wallpaper[data-wallpaper="winter"]{background:linear-gradient(180deg,#061426 0%,#102b45 48%,#6b8ba0 100%);overflow:hidden}
+.desktop-winter-sky{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 12%,#294f70 0,transparent 32%),radial-gradient(ellipse at 18% 20%,#183e5c 0,transparent 36%),linear-gradient(180deg,#061426 0%,#102b45 58%,#8baabd 100%)}
+.desktop-aurora{position:absolute;inset:-20% -10% 42%;opacity:.62;filter:blur(28px);background:conic-gradient(from 205deg at 60% 42%,transparent 0deg,#4dc7b34d 22deg,transparent 48deg,#6f9ff24d 70deg,transparent 100deg);animation:desktop-aurora 18s ease-in-out infinite alternate}
+.desktop-moon{position:absolute;right:15%;top:12%;width:clamp(50px,6vw,86px);aspect-ratio:1;border-radius:50%;background:#fff4d8;box-shadow:0 0 34px 12px #e7f4ff4a,0 0 90px 24px #b4e5ff20}
+.desktop-mountain{position:absolute;left:-5%;width:110%;bottom:18%;height:40%;clip-path:polygon(0 65%,12% 27%,20% 56%,34% 8%,48% 63%,60% 20%,74% 58%,86% 12%,100% 66%,100% 100%,0 100%)}
+.mountain-back{background:linear-gradient(160deg,#b9d3df,#52768f 72%);opacity:.58}
+.mountain-front{bottom:11%;height:34%;background:linear-gradient(180deg,#d9e8ec,#8eafc0 80%);clip-path:polygon(0 68%,13% 36%,25% 72%,40% 15%,54% 67%,69% 27%,83% 70%,94% 38%,100% 62%,100% 100%,0 100%)}
+.desktop-tree-line{position:absolute;z-index:1;left:0;right:0;bottom:12%;height:29%;background:linear-gradient(135deg,#0b2b36,#174453 55%,#092635);clip-path:polygon(0 100%,0 52%,4% 70%,8% 27%,12% 70%,16% 15%,20% 68%,24% 34%,28% 72%,32% 18%,36% 72%,40% 32%,44% 73%,48% 12%,52% 72%,56% 30%,60% 73%,64% 18%,68% 72%,72% 30%,76% 72%,80% 16%,84% 72%,88% 28%,92% 70%,96% 20%,100% 70%,100% 100%)}
+.desktop-village{position:absolute;z-index:2;left:50%;bottom:12%;width:min(600px,68vw);height:23%;transform:translateX(-50%);display:flex;align-items:flex-end;justify-content:space-around}
+.desktop-village i{position:relative;display:block;width:clamp(58px,8vw,100px);height:65%;background:linear-gradient(90deg,#493638,#805448 50%,#503a38);border:2px solid #e3d7c9;border-bottom:0;box-shadow:0 0 24px #ffc86c18}
+.desktop-village i:nth-child(2){height:88%;width:clamp(75px,10vw,120px)}
+.desktop-village i:before{content:"";position:absolute;left:-13%;top:-35%;width:126%;height:46%;background:#edf4f4;clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 4px 3px #243c4a)}
+.desktop-village i:after{content:"";position:absolute;left:18%;top:28%;width:23%;height:28%;background:#ffd47b;box-shadow:0 0 18px 5px #ffbb5a88,inset 0 0 0 3px #523a32}
+.desktop-snow{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.7;background-image:radial-gradient(2px 2px at 8% 10%,#fff 98%,transparent),radial-gradient(2px 2px at 18% 28%,#fff 98%,transparent),radial-gradient(3px 3px at 31% 7%,#fff 98%,transparent),radial-gradient(2px 2px at 46% 22%,#fff 98%,transparent),radial-gradient(3px 3px at 58% 12%,#fff 98%,transparent),radial-gradient(2px 2px at 73% 31%,#fff 98%,transparent),radial-gradient(3px 3px at 88% 15%,#fff 98%,transparent);background-size:230px 230px;animation:desktop-snowfall 14s linear infinite}
+.wallpaper[data-wallpaper="winter"]~.desktop-shade{background:linear-gradient(90deg,#07182712,transparent 65%),linear-gradient(0deg,#07182735,transparent 45%)}
+.wallpaper[data-wallpaper="winter"]~.desktop-shade+.topbar{color:#fff}
+.wallpaper[data-wallpaper="winter"]~.desktop-shade+.topbar .brand-mark{background:linear-gradient(145deg,#fff,#b8dce9);color:#173a51}
+@keyframes desktop-snowfall{from{transform:translate3d(0,-5%,0)}to{transform:translate3d(-35px,35%,0)}}
+@keyframes desktop-aurora{from{transform:translateX(-3%) rotate(-3deg);opacity:.4}to{transform:translateX(4%) rotate(4deg);opacity:.75}}
+@media(prefers-reduced-motion:reduce){.desktop-snow,.desktop-aurora{animation:none}}
