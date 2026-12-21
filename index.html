@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f28b42"><meta name="description" content="RohanOS Desktop — a fresh browser-based desktop experience.">
+<title>RohanOS Desktop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="boot" class="boot"><div class="boot-mark">R</div><h1>RohanOS</h1><p>Your desktop is getting ready</p><div class="boot-track"><i></i></div></div>
+<main id="system" class="system hidden" aria-label="RohanOS desktop">
+  <div class="wallpaper" id="wallpaper"></div><div class="desktop-shade"></div>
+  <header class="topbar"><button class="brand" id="brandMenu"><span class="brand-mark">R</span><span>RohanOS</span></button><div class="topbar-crumb" id="activeTitle">Desktop</div><div class="topbar-right"><button class="top-icon" id="workspaceBtn" title="Workspaces">▦</button><button class="top-icon" id="quickBtn" title="Quick settings">☼</button><button class="profile-chip" id="profileBtn">R</button></div></header>
+  <section class="desktop" id="desktop">
+    <div class="desktop-icons" id="desktopIcons">
+      <button class="desktop-icon" data-open="files"><span class="app-symbol folder">▰</span><span>Files</span></button>
+      <button class="desktop-icon" data-open="browser"><span class="app-symbol browser">◉</span><span>Browser</span></button>
+      <button class="desktop-icon" data-open="notes"><span class="app-symbol notes">▤</span><span>Notes</span></button>
+      <button class="desktop-icon" data-open="settings"><span class="app-symbol settings">⚙</span><span>Settings</span></button>
+    </div>
+    <div class="desktop-welcome"><div class="welcome-pill"><span class="live-dot"></span> YOUR SPACE, YOUR WAY</div><h1>Make yourself<br><em>at home.</em></h1><p>A fresh space to think, create and get things done.</p><button class="welcome-action" data-open="start">Explore RohanOS <span>↗</span></button></div>
+    <div class="window-layer" id="windowLayer"></div>
+    <div class="panel" id="startPanel" aria-hidden="true"><div class="panel-head"><div><small>WELCOME BACK</small><h2>Good to see you.</h2></div><button class="round-close" data-close-panel>×</button></div><label class="app-search"><span>⌕</span><input id="appSearch" placeholder="Search apps and settings"></label><div class="section-label">PINNED</div><div class="app-grid" id="appGrid"></div><div class="panel-foot"><span>RohanOS Desktop</span><button id="powerBtn">⏻ Power</button></div></div>
+    <div class="panel quick-panel" id="quickPanel" aria-hidden="true"><div class="panel-head"><div><small>CONTROL CENTRE</small><h2>Quick settings</h2></div><button class="round-close" data-close-panel>×</button></div><div class="quick-grid"><button class="quick-tile active" data-toggle="wifi"><b>⌁</b><span>Wi-Fi</span><small>Connected</small></button><button class="quick-tile active" data-toggle="bluetooth"><b>ᛒ</b><span>Bluetooth</span><small>On</small></button><button class="quick-tile" data-toggle="focus"><b>◐</b><span>Focus</span><small>Off</small></button><button class="quick-tile active" data-toggle="night"><b>☾</b><span>Night light</span><small>On</small></button></div><div class="quick-row"><span>Brightness</span><input type="range" min="40" max="120" value="100" id="brightness"></div><div class="quick-row"><span>Volume</span><input type="range" min="0" max="100" value="65"></div><button class="all-settings" data-open="settings">All settings <span>↗</span></button></div>
+    <div class="panel workspace-panel" id="workspacePanel" aria-hidden="true"><div class="panel-head"><div><small>YOUR SPACES</small><h2>Workspaces</h2></div><button class="round-close" data-close-panel>×</button></div><div class="workspace-cards"><button class="workspace-card selected"><b>01</b><span>Everyday</span><small>Current desktop</small></button><button class="workspace-card" id="addWorkspace"><b>＋</b><span>New workspace</span><small>Keep work separate</small></button></div></div>
+    <div class="toast" id="toast"></div>
+  </section>
+  <footer class="taskbar" id="taskbar"><button class="task-start" id="startBtn" aria-label="Start"><span class="brand-mark">R</span></button><div class="task-pinned" id="taskPinned"></div><div class="task-spacer"></div><button class="task-weather" id="weatherBtn"><span>☀</span><span>Good day</span></button><div class="system-tray"><button id="trayQuick" title="Quick settings">⌁</button><button id="traySound" title="Sound">◖</button><button id="trayBattery" title="Battery">▰</button><button class="clock" id="clock"><b>--:--</b><small>---</small></button></div></footer>
+  <div class="setup-overlay hidden" id="setup"><div class="setup-card"><div class="setup-progress"><span id="setupProgress"></span></div><div class="setup-brand"><span class="brand-mark">R</span> RohanOS setup</div><div id="setupContent"></div><div class="setup-actions"><button class="text-button" id="setupBack">Back</button><button class="primary-button" id="setupNext">Continue <span>→</span></button></div></div></div>
+</main>
+<script type="module" src="./app.js"></script>
+</body></html>
